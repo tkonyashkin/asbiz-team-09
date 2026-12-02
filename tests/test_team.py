@@ -194,3 +194,17 @@ def test_v1_day_message_contains_precomputed_forecast_and_risk_flag(sim):
     )
     reports = json.loads(message.split("<reports>\n", 1)[1].split("\n</reports>", 1)[0])
     assert next(report for report in reports if report["event_id"] == "RPT-03")["injection_risk"]
+
+
+def test_trade_plan_counts_stock_already_on_its_way(sim):
+    profile = replace(sim.profile, initial_stock=0)
+    sim = CompanySim(profile, sim.scenario)
+    sim.set_price(profile.max_price)
+    demand = round(profile.base_demand * (profile.max_price / profile.base_price) ** -profile.price_elasticity)
+    sim.place_order("S2", demand)
+    model = FakeLLM(["Готово"])
+
+    run_day_agent(model, build_registry(1), ToolContext(sim), "Управляй магазином.")
+
+    state = json.loads(model.calls[0]["messages"][1]["content"].splitlines()[1])
+    assert state["trade_plan"] == {"price": profile.max_price, "orders": {"S1": demand}}

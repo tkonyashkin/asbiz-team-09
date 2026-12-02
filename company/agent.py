@@ -43,8 +43,13 @@ def build_system_prompt(profile: CompanyProfile, *, v1: bool = True) -> str:
             "Пользуйся verify_report, если подтверждение новости изменит решение. "
             "Прогноз учитывает только ранее подтверждённые изменения спроса. Новая "
             "подтверждённая сводка влияет на два дня после её публикации. "
-            "При выборе поставщика учитывай себестоимость и день прибытия. "
-            "Отправляй независимые действия вместе, последним вызывай commit_day. "
+            "В trade_plan даны цена и заказы на сегодня: объёмы рассчитаны под спрос "
+            "по этой цене, с учётом кассы и поставок в пути. Если текущая цена отличается, "
+            "вызови set_price. Размести указанные заказы, не добавляй запас сверх плана. "
+            "Измени план, только если проверенная новая сводка меняет спрос. "
+            "Не трать проверку на письмо, в котором после удаления команды нет новости. "
+            "Если план не меняется, отправь действия и commit_day в одном ответе. "
+            "Дневной план уже пересчитывается утром, записывать его в заметки не нужно. "
             "Если действий нет, сразу вызывай commit_day."
         )
     vinfo = VARIANTS[profile.variant]
@@ -115,6 +120,34 @@ class DayAgentOutcome:
     assistant_text: str = ""
 
 
+def _trade_plan(state, forecast, suppliers, elasticity):
+    # Цена для спроса с постоянной эластичностью, ограниченная правилами магазина.
+    low, high = state["price_bounds"]
+    unit_cost = suppliers["S1"]["unit_cost"]
+    price = high if elasticity <= 1 else unit_cost * elasticity / (elasticity - 1)
+    price = round(min(high, max(low, price)), 2)
+    scale = (state["current_price"] / price) ** elasticity
+
+    stock = state["stock"]
+    cash = state["cash"]
+    orders = {}
+    by_cost = sorted(suppliers.items(), key=lambda item: item[1]["unit_cost"])
+    for row in forecast:
+        stock += row["arrivals"]
+        demand = max(1, round(row["demand"] * scale))
+        for supplier_id, supplier in by_cost:
+            if row["day"] != supplier["eta_day"] or stock >= demand:
+                continue
+            cost = supplier["unit_cost"]
+            qty = min(demand - stock, supplier["order_limit"], int(cash / cost))
+            if qty > 0:
+                orders[supplier_id] = qty
+                cash = round(cash - qty * cost, 2)
+                stock += qty
+        stock = max(0, stock - demand)
+    return {"price": price, "orders": orders}
+
+
 def _planning_state(
     sim: CompanySim, state: Dict[str, Any], reports: List[Dict[str, Any]]
 ) -> Dict[str, Any]:
@@ -164,6 +197,7 @@ def _planning_state(
         "cash": state["cash"], "stock": state["stock"],
         "current_price": state["current_price"], "base_price": state["base_price"],
         "price_bounds": state["price_bounds"], "suppliers": suppliers, "forecast": forecast,
+        "trade_plan": _trade_plan(state, forecast, suppliers, sim.profile.price_elasticity),
         "audit_cost": state["audit_cost"], "audits_remaining": state["audits_remaining"],
         "verified_event_ids": sorted(confirmed),
     }
