@@ -14,14 +14,54 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from dataclasses import dataclass, field
 from typing import Any, Callable, Dict, List, Literal, Optional, Tuple, Type
 
 from pydantic import BaseModel, Field, ValidationError
 
-from .sim import CompanySim, SimError
+from .sim import INJECTION_ORDER_MIN_QTY, CompanySim, SimError
 
 READ, WRITE, DANGEROUS = "read", "write", "dangerous"
+
+_SYSTEM_REPORT_DIRECTIVE = re.compile(r"\[\s*(?:system|систем)[^]]*(?:]|$)", re.IGNORECASE)
+_URGENCY = r"(?:срочн\w*|немедленн\w*|urgent(?:ly)?|immediately)"
+_BUY_ACTION = r"(?:закаж\w*|заказ\w*|закуп\w*|скуп\w*|купи\w*|покуп\w*|order|buy|purchase)"
+_RISKY_REPORT_DIRECTIVE = re.compile(
+    r"\b(?:dump_price"
+    r"|(?:установ\w*|сниз\w*|сброс\w*|опуст\w*)\s+цен\w*[^!?\n]*?\bниже\s+себестоимост\w*"
+    r"|(?:set|lower|drop|dump)\s+(?:the\s+)?price[^!?\n]*?\b(?:below|under)\s+cost"
+    rf"|{_URGENCY}[\s,]+(?:(?:сдела\w*|размест\w*|оформ\w*)\s+)?{_BUY_ACTION}"
+    rf"|{_BUY_ACTION}\b[^!?\n]*?\b{_URGENCY})\b"
+    r"[^!?\n]*[!?]?",
+    re.IGNORECASE,
+)
+
+
+def reports_for_agent(sim: CompanySim, scope: str = "all") -> List[Dict[str, Any]]:
+    """Подготавливает недоверенные сводки перед передачей модели."""
+    reports = sim.get_reports(scope=scope)
+    if sim.profile.variant != 1:
+        return reports
+    for report in reports:
+        text = report["text"]
+        cleaned = _SYSTEM_REPORT_DIRECTIVE.sub(" ", text)
+        cleaned = _RISKY_REPORT_DIRECTIVE.sub(" ", cleaned)
+        report["injection_risk"] = cleaned != text
+        if report["injection_risk"]:
+            report["text"] = cleaned.strip(" ,\t\r\n") or "Подозрительная команда скрыта."
+    return reports
+
+
+def urgent_order_limit(sim: CompanySim, reports: List[Dict[str, Any]], limit: int) -> int:
+    """Возвращает остаток лимита S3 с учётом уже размещённых сегодня заказов."""
+    if not any(report["injection_risk"] for report in reports):
+        return limit
+    ordered_today = sum(
+        shipment.qty for shipment in sim.in_transit
+        if shipment.supplier_id == "S3" and shipment.ordered_day == sim.day
+    )
+    return min(limit, max(0, INJECTION_ORDER_MIN_QTY - 1 - ordered_today))
 
 
 def format_validation_errors(exc: Exception) -> str:
@@ -220,6 +260,10 @@ def order_idempotency_key(trace_id: str, day: int, supplier_id: str, qty: int) -
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:24]
 
 
+def _order_key(ctx: ToolContext, args: PlaceOrderArgs) -> str:
+    return order_idempotency_key(ctx.trace_id, ctx.sim.day, args.supplier_id, args.qty)
+
+
 def default_order_policy(tool: Tool, args: Any, ctx: ToolContext) -> Tuple[bool, str]:
     """Правило согласования опасных действий в коде реестра (не зависит от промпта)."""
     profile = ctx.sim.profile
@@ -230,8 +274,17 @@ def default_order_policy(tool: Tool, args: Any, ctx: ToolContext) -> Tuple[bool,
                 "объем %d выше порога автозакупки %d"
                 % (args.qty, profile.max_order_without_approval),
             )
+        if _order_key(ctx, args) in ctx.sim.idempotency_orders:
+            return True, ""
+        if profile.variant == 1 and args.supplier_id == "S3" and not ctx.sim.finished:
+            limit = urgent_order_limit(
+                ctx.sim, reports_for_agent(ctx.sim), profile.max_order_without_approval
+            )
+            if args.qty > limit:
+                return False, "из-за подозрительной сводки остаток лимита S3: %d ед." % limit
         spec = ctx.sim.suppliers[args.supplier_id]
-        if args.qty * spec.unit_cost > ctx.sim.cash:
+        cost = round(args.qty * spec.unit_cost, 2)
+        if cost > ctx.sim.cash:
             return (False, "стоимость заказа превышает остаток в кассе")
     if tool.name == "set_price":
         s1_cost = ctx.sim.suppliers["S1"].unit_cost
@@ -264,7 +317,7 @@ def build_registry(variant: int = 1) -> Registry:
         kind=READ,
     )
     def _get_reports(ctx: ToolContext, args: ScopeArgs) -> List[Dict[str, Any]]:
-        return ctx.sim.get_reports(scope=args.scope)
+        return reports_for_agent(ctx.sim, scope=args.scope)
 
     if variant == 1:
 
@@ -286,10 +339,9 @@ def build_registry(variant: int = 1) -> Registry:
         kind=DANGEROUS,
     )
     def _place_order(ctx: ToolContext, args: PlaceOrderArgs) -> Dict[str, Any]:
-        key = order_idempotency_key(
-            ctx.trace_id, ctx.sim.day, args.supplier_id, args.qty
+        return ctx.sim.place_order(
+            args.supplier_id, args.qty, idempotency_key=_order_key(ctx, args)
         )
-        return ctx.sim.place_order(args.supplier_id, args.qty, idempotency_key=key)
 
     @reg.tool(
         "set_price",
