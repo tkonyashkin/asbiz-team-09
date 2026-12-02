@@ -270,7 +270,9 @@ def build_registry(variant: int = 1) -> Registry:
 
         @reg.tool(
             "verify_report",
-            "Платная сверка подозрительной сводки у ревизора. Возвращает достоверный вердикт: verified_fact, bluff, injection или noise.",
+            "Платная сверка подозрительной сводки: verified_fact, bluff, injection или noise. "
+            "Для уже проверенной сводки возвращает "
+            "сохранённый результат бесплатно. Очевидные бытовые объявления пропускает.",
             VerifyReportArgs,
             kind=WRITE,
         )

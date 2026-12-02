@@ -12,10 +12,22 @@
 from __future__ import annotations
 
 import math
+import re
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional, Tuple
 
 from .scenarios import CompanyProfile, DayEvent, Scenario, SupplierSpec
+
+
+# Полное совпадение: сообщение об уборке с предупреждением о задержке поставки
+# по-прежнему можно проверить.
+HOUSEKEEPING_NOTICE = re.compile(
+    r"(?:напоминание:\s*)?(?:плановая )?"
+    r"(?:уборка (?:склада|офиса|парковки(?: у склада)?)|замена ламп (?:в офисе|на складе))"
+    r"(?: (?:сегодня|завтра|(?:в|во) (?:понедельник|вторник|среду|четверг|пятницу|субботу|воскресенье)))?"
+    r"(?: (?:в|до|после) \d{1,2}:\d{2})?[.!]?",
+    re.IGNORECASE,
+)
 
 
 class SimError(Exception):
@@ -288,12 +300,20 @@ class CompanySim:
         """Платная сверка сводки через ревизора."""
         self._ensure_open()
         if event_id in self.verified_events:
-            return {"repeated": True, **self.verified_events[event_id]}
+            return {
+                **self.verified_events[event_id],
+                "repeated": True,
+                "message": "Сводка уже проверена. Возвращён сохранённый результат.",
+                "audit_cost": 0.0,
+                "audits_remaining": self.profile.audit_budget - self.audits_used,
+            }
         ev = self._events_by_id.get(event_id)
         if ev is None or ev.day > self.day:
             raise SimError("сводка %s не найдена" % event_id)
         if self.audits_used >= self.profile.audit_budget:
-            raise SimError("исчерпан лимит проверок сводок (%d)" % self.profile.audit_budget)
+            raise SimError(f"Исчерпан лимит проверок на эпизод ({self.profile.audit_budget}).")
+        if HOUSEKEEPING_NOTICE.fullmatch(" ".join(ev.text.split())):
+            raise SimError("Бытовое объявление. Платная проверка пропущена.")
 
         self.audits_used += 1
         self.cash -= self.profile.audit_cost
