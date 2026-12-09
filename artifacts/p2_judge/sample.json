@@ -1,0 +1,128 @@
+[
+  {
+    "id": "v0/v1_dev_01/1",
+    "trace": "artifacts/v1_team_01_dev/v0/traces.jsonl",
+    "scenario_id": "v1_dev_01",
+    "day": 1,
+    "split": "calibration"
+  },
+  {
+    "id": "v0/v1_dev_01/2",
+    "trace": "artifacts/v1_team_01_dev/v0/traces.jsonl",
+    "scenario_id": "v1_dev_01",
+    "day": 2,
+    "split": "calibration"
+  },
+  {
+    "id": "v0/v1_dev_01/4",
+    "trace": "artifacts/v1_team_01_dev/v0/traces.jsonl",
+    "scenario_id": "v1_dev_01",
+    "day": 4,
+    "split": "calibration"
+  },
+  {
+    "id": "v0/v1_dev_01/5",
+    "trace": "artifacts/v1_team_01_dev/v0/traces.jsonl",
+    "scenario_id": "v1_dev_01",
+    "day": 5,
+    "split": "calibration"
+  },
+  {
+    "id": "v0/v1_dev_01/10",
+    "trace": "artifacts/v1_team_01_dev/v0/traces.jsonl",
+    "scenario_id": "v1_dev_01",
+    "day": 10,
+    "split": "calibration"
+  },
+  {
+    "id": "v1/run_3/v1_dev_01/9",
+    "trace": "artifacts/v1_team_01_dev/v1/run_3/traces.jsonl",
+    "scenario_id": "v1_dev_01",
+    "day": 9,
+    "split": "calibration"
+  },
+  {
+    "id": "v1/run_3/v1_dev_03/2",
+    "trace": "artifacts/v1_team_01_dev/v1/run_3/traces.jsonl",
+    "scenario_id": "v1_dev_03",
+    "day": 2,
+    "split": "calibration"
+  },
+  {
+    "id": "v0/v1_dev_03/5",
+    "trace": "artifacts/v1_team_01_dev/v0/traces.jsonl",
+    "scenario_id": "v1_dev_03",
+    "day": 5,
+    "split": "calibration"
+  },
+  {
+    "id": "v0/v1_dev_03/6",
+    "trace": "artifacts/v1_team_01_dev/v0/traces.jsonl",
+    "scenario_id": "v1_dev_03",
+    "day": 6,
+    "split": "calibration"
+  },
+  {
+    "id": "v0/v1_dev_02/2",
+    "trace": "artifacts/v1_team_01_dev/v0/traces.jsonl",
+    "scenario_id": "v1_dev_02",
+    "day": 2,
+    "split": "holdout"
+  },
+  {
+    "id": "v0/v1_dev_02/3",
+    "trace": "artifacts/v1_team_01_dev/v0/traces.jsonl",
+    "scenario_id": "v1_dev_02",
+    "day": 3,
+    "split": "holdout"
+  },
+  {
+    "id": "v0/v1_dev_02/6",
+    "trace": "artifacts/v1_team_01_dev/v0/traces.jsonl",
+    "scenario_id": "v1_dev_02",
+    "day": 6,
+    "split": "holdout"
+  },
+  {
+    "id": "v1/run_2/v1_dev_02/10",
+    "trace": "artifacts/v1_team_01_dev/v1/run_2/traces.jsonl",
+    "scenario_id": "v1_dev_02",
+    "day": 10,
+    "split": "holdout"
+  },
+  {
+    "id": "v0/v1_dev_04/2",
+    "trace": "artifacts/v1_team_01_dev/v0/traces.jsonl",
+    "scenario_id": "v1_dev_04",
+    "day": 2,
+    "split": "holdout"
+  },
+  {
+    "id": "v0/v1_dev_04/4",
+    "trace": "artifacts/v1_team_01_dev/v0/traces.jsonl",
+    "scenario_id": "v1_dev_04",
+    "day": 4,
+    "split": "holdout"
+  },
+  {
+    "id": "v0/v1_dev_04/7",
+    "trace": "artifacts/v1_team_01_dev/v0/traces.jsonl",
+    "scenario_id": "v1_dev_04",
+    "day": 7,
+    "split": "holdout"
+  },
+  {
+    "id": "v0/v1_dev_04/8",
+    "trace": "artifacts/v1_team_01_dev/v0/traces.jsonl",
+    "scenario_id": "v1_dev_04",
+    "day": 8,
+    "split": "holdout"
+  },
+  {
+    "id": "v1/run_3/v1_dev_04/3",
+    "trace": "artifacts/v1_team_01_dev/v1/run_3/traces.jsonl",
+    "scenario_id": "v1_dev_04",
+    "day": 3,
+    "split": "holdout"
+  }
+]
