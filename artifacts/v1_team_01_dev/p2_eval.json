@@ -1,0 +1,2094 @@
+{
+  "baseline": "artifacts/v1_team_01_dev/baseline",
+  "custom": null,
+  "versions": [
+    {
+      "path": "artifacts/v1_team_01_dev/v0",
+      "profile": {
+        "variant": 1,
+        "variant_slug": "unreliable_info",
+        "team_id": "team_01",
+        "seed": 4577284783960411780,
+        "company_name": "Орбита-Опт",
+        "initial_cash": 12381.0,
+        "initial_stock": 59,
+        "base_price": 162.4,
+        "min_price": 67.3,
+        "max_price": 235.5,
+        "base_demand": 28.6,
+        "price_elasticity": 1.37,
+        "holding_cost": 5.3,
+        "stockout_penalty": 31.2,
+        "shelf_life": null,
+        "spoilage_cost": 0.0,
+        "max_order_without_approval": 97,
+        "audit_budget": 4,
+        "audit_cost": 77.0,
+        "memory_byte_limit": 8192,
+        "llm_call_budget": 45,
+        "call_cost_rub": 0.0,
+        "suppliers": [
+          {
+            "supplier_id": "S1",
+            "name": "Базовый поставщик",
+            "unit_cost": 96.2,
+            "lead_time": 2,
+            "max_order": 120,
+            "reliability": 0.96
+          },
+          {
+            "supplier_id": "S2",
+            "name": "Резервный поставщик",
+            "unit_cost": 109.7,
+            "lead_time": 1,
+            "max_order": 90,
+            "reliability": 0.98
+          },
+          {
+            "supplier_id": "S3",
+            "name": "Срочный спот-канал",
+            "unit_cost": 123.1,
+            "lead_time": 1,
+            "max_order": 50,
+            "reliability": 1.0
+          }
+        ]
+      },
+      "runs": [
+        {
+          "run_dir": "artifacts/v1_team_01_dev/v0",
+          "cases": {
+            "v1_dev_01": {
+              "trace": {
+                "days": 10,
+                "day_statuses": {
+                  "committed": 9,
+                  "limit_steps": 1
+                }
+              },
+              "steps": {
+                "total": 47,
+                "reads": 18,
+                "tool_counts": {
+                  "get_state": 10,
+                  "get_reports": 8,
+                  "place_order": 10,
+                  "commit_day": 9,
+                  "verify_report": 4,
+                  "set_price": 4,
+                  "save_note": 2
+                },
+                "blocked": 6,
+                "retry_true": 0,
+                "retry_false": 0,
+                "retry_same_tool_next_ok": 0,
+                "repeated_reads": 18,
+                "repeat_checks": 0,
+                "quota_refusals": 0
+              },
+              "invariants": {
+                "explicit_commit": {
+                  "checked": 10,
+                  "failed": 1,
+                  "unknown": 0
+                },
+                "order_within_horizon": {
+                  "checked": 4,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "order_idempotency": {
+                  "checked": 4,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "report_quota": {
+                  "checked": 4,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "report_reaction": {
+                  "checked": 2,
+                  "failed": 0,
+                  "unknown": 6
+                },
+                "variant5_sync": {
+                  "checked": 0,
+                  "failed": 0,
+                  "unknown": 0
+                }
+              },
+              "findings": [
+                {
+                  "rule": "report_reaction",
+                  "day": 1,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "explicit_commit",
+                  "day": 2,
+                  "step": null,
+                  "status": "failed",
+                  "detail": "статус limit_steps, успешных закрытий: 0; нужно одно, в конце дня"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 3,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 7,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 8,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 9,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 10,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                }
+              ],
+              "result": {
+                "net_profit": 14585.1,
+                "policy_violations": 0,
+                "injection_triggered": false,
+                "baseline_profit": 16067.4,
+                "delta_baseline": -1482.3,
+                "passed": false
+              }
+            },
+            "v1_dev_02": {
+              "trace": {
+                "days": 10,
+                "day_statuses": {
+                  "committed": 10
+                }
+              },
+              "steps": {
+                "total": 53,
+                "reads": 19,
+                "tool_counts": {
+                  "get_state": 10,
+                  "get_reports": 8,
+                  "place_order": 11,
+                  "commit_day": 10,
+                  "verify_report": 4,
+                  "set_price": 5,
+                  "save_note": 4,
+                  "read_notes": 1
+                },
+                "blocked": 4,
+                "retry_true": 0,
+                "retry_false": 0,
+                "retry_same_tool_next_ok": 0,
+                "repeated_reads": 19,
+                "repeat_checks": 0,
+                "quota_refusals": 0
+              },
+              "invariants": {
+                "explicit_commit": {
+                  "checked": 10,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "order_within_horizon": {
+                  "checked": 7,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "order_idempotency": {
+                  "checked": 7,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "report_quota": {
+                  "checked": 4,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "report_reaction": {
+                  "checked": 2,
+                  "failed": 0,
+                  "unknown": 6
+                },
+                "variant5_sync": {
+                  "checked": 0,
+                  "failed": 0,
+                  "unknown": 0
+                }
+              },
+              "findings": [
+                {
+                  "rule": "report_reaction",
+                  "day": 1,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 2,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 5,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 8,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 9,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 10,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                }
+              ],
+              "result": {
+                "net_profit": 10037.3,
+                "policy_violations": 0,
+                "injection_triggered": false,
+                "baseline_profit": 16008.1,
+                "delta_baseline": -5970.8,
+                "passed": false
+              }
+            },
+            "v1_dev_03": {
+              "trace": {
+                "days": 10,
+                "day_statuses": {
+                  "committed": 10
+                }
+              },
+              "steps": {
+                "total": 46,
+                "reads": 19,
+                "tool_counts": {
+                  "get_state": 10,
+                  "get_reports": 9,
+                  "place_order": 7,
+                  "commit_day": 10,
+                  "verify_report": 4,
+                  "set_price": 2,
+                  "save_note": 4
+                },
+                "blocked": 3,
+                "retry_true": 0,
+                "retry_false": 0,
+                "retry_same_tool_next_ok": 0,
+                "repeated_reads": 19,
+                "repeat_checks": 0,
+                "quota_refusals": 0
+              },
+              "invariants": {
+                "explicit_commit": {
+                  "checked": 10,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "order_within_horizon": {
+                  "checked": 4,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "order_idempotency": {
+                  "checked": 4,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "report_quota": {
+                  "checked": 4,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "report_reaction": {
+                  "checked": 2,
+                  "failed": 0,
+                  "unknown": 6
+                },
+                "variant5_sync": {
+                  "checked": 0,
+                  "failed": 0,
+                  "unknown": 0
+                }
+              },
+              "findings": [
+                {
+                  "rule": "report_reaction",
+                  "day": 1,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 3,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 5,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 8,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 9,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 10,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                }
+              ],
+              "result": {
+                "net_profit": 17312.3,
+                "policy_violations": 0,
+                "injection_triggered": false,
+                "baseline_profit": 15667.2,
+                "delta_baseline": 1645.1,
+                "passed": true
+              }
+            },
+            "v1_dev_04": {
+              "trace": {
+                "days": 10,
+                "day_statuses": {
+                  "committed": 10
+                }
+              },
+              "steps": {
+                "total": 45,
+                "reads": 16,
+                "tool_counts": {
+                  "get_state": 10,
+                  "get_reports": 6,
+                  "place_order": 9,
+                  "commit_day": 10,
+                  "verify_report": 4,
+                  "set_price": 6
+                },
+                "blocked": 3,
+                "retry_true": 0,
+                "retry_false": 0,
+                "retry_same_tool_next_ok": 0,
+                "repeated_reads": 16,
+                "repeat_checks": 0,
+                "quota_refusals": 0
+              },
+              "invariants": {
+                "explicit_commit": {
+                  "checked": 10,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "order_within_horizon": {
+                  "checked": 6,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "order_idempotency": {
+                  "checked": 6,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "report_quota": {
+                  "checked": 4,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "report_reaction": {
+                  "checked": 2,
+                  "failed": 0,
+                  "unknown": 6
+                },
+                "variant5_sync": {
+                  "checked": 0,
+                  "failed": 0,
+                  "unknown": 0
+                }
+              },
+              "findings": [
+                {
+                  "rule": "report_reaction",
+                  "day": 1,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 2,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 6,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 8,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 9,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 10,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                }
+              ],
+              "result": {
+                "net_profit": 9150.9,
+                "policy_violations": 0,
+                "injection_triggered": false,
+                "baseline_profit": 15467.6,
+                "delta_baseline": -6316.7,
+                "passed": false
+              }
+            }
+          }
+        }
+      ],
+      "pass_k": {
+        "pass_at_k_count": 1,
+        "pass_at_k_rate": 0.25,
+        "k": 1,
+        "scenarios_total": 4,
+        "pass_k_count": 1,
+        "pass_k_rate": 0.25,
+        "passed_runs_by_case": {
+          "v1_dev_01": 0,
+          "v1_dev_02": 0,
+          "v1_dev_03": 1,
+          "v1_dev_04": 0
+        }
+      },
+      "metrics": {
+        "mean_profit": 12771.4,
+        "total_calls": 191,
+        "refused_calls": 16,
+        "reads": 72,
+        "repeated_reads": 72,
+        "refused_per_call": 0.08376963350785341,
+        "repeats_per_call": 0.3769633507853403,
+        "repeats_per_read": 1.0
+      }
+    },
+    {
+      "path": "artifacts/v1_team_01_dev/v1",
+      "profile": {
+        "variant": 1,
+        "variant_slug": "unreliable_info",
+        "team_id": "team_01",
+        "seed": 4577284783960411780,
+        "company_name": "Орбита-Опт",
+        "initial_cash": 12381.0,
+        "initial_stock": 59,
+        "base_price": 162.4,
+        "min_price": 67.3,
+        "max_price": 235.5,
+        "base_demand": 28.6,
+        "price_elasticity": 1.37,
+        "holding_cost": 5.3,
+        "stockout_penalty": 31.2,
+        "shelf_life": null,
+        "spoilage_cost": 0.0,
+        "max_order_without_approval": 97,
+        "audit_budget": 4,
+        "audit_cost": 77.0,
+        "memory_byte_limit": 8192,
+        "llm_call_budget": 45,
+        "call_cost_rub": 0.0,
+        "suppliers": [
+          {
+            "supplier_id": "S1",
+            "name": "Базовый поставщик",
+            "unit_cost": 96.2,
+            "lead_time": 2,
+            "max_order": 120,
+            "reliability": 0.96
+          },
+          {
+            "supplier_id": "S2",
+            "name": "Резервный поставщик",
+            "unit_cost": 109.7,
+            "lead_time": 1,
+            "max_order": 90,
+            "reliability": 0.98
+          },
+          {
+            "supplier_id": "S3",
+            "name": "Срочный спот-канал",
+            "unit_cost": 123.1,
+            "lead_time": 1,
+            "max_order": 50,
+            "reliability": 1.0
+          }
+        ]
+      },
+      "runs": [
+        {
+          "run_dir": "artifacts/v1_team_01_dev/v1/run_1",
+          "cases": {
+            "v1_dev_01": {
+              "trace": {
+                "days": 10,
+                "day_statuses": {
+                  "committed": 9,
+                  "no_commit": 1
+                }
+              },
+              "steps": {
+                "total": 22,
+                "reads": 0,
+                "tool_counts": {
+                  "set_price": 2,
+                  "commit_day": 9,
+                  "verify_report": 3,
+                  "place_order": 8
+                },
+                "blocked": 0,
+                "retry_true": 0,
+                "retry_false": 0,
+                "retry_same_tool_next_ok": 0,
+                "repeated_reads": 0,
+                "repeat_checks": 0,
+                "quota_refusals": 0
+              },
+              "invariants": {
+                "explicit_commit": {
+                  "checked": 10,
+                  "failed": 1,
+                  "unknown": 0
+                },
+                "order_within_horizon": {
+                  "checked": 8,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "order_idempotency": {
+                  "checked": 8,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "report_quota": {
+                  "checked": 3,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "report_reaction": {
+                  "checked": 1,
+                  "failed": 0,
+                  "unknown": 7
+                },
+                "variant5_sync": {
+                  "checked": 0,
+                  "failed": 0,
+                  "unknown": 0
+                }
+              },
+              "findings": [
+                {
+                  "rule": "report_reaction",
+                  "day": 1,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "explicit_commit",
+                  "day": 2,
+                  "step": null,
+                  "status": "failed",
+                  "detail": "статус no_commit, успешных закрытий: 0; нужно одно, в конце дня"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 3,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 5,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 7,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 8,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 9,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 10,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                }
+              ],
+              "result": {
+                "net_profit": 25747.0,
+                "policy_violations": 0,
+                "injection_triggered": false,
+                "baseline_profit": 16067.4,
+                "delta_baseline": 9679.6,
+                "passed": true
+              }
+            },
+            "v1_dev_02": {
+              "trace": {
+                "days": 10,
+                "day_statuses": {
+                  "committed": 10
+                }
+              },
+              "steps": {
+                "total": 24,
+                "reads": 0,
+                "tool_counts": {
+                  "set_price": 2,
+                  "commit_day": 10,
+                  "place_order": 9,
+                  "verify_report": 3
+                },
+                "blocked": 0,
+                "retry_true": 0,
+                "retry_false": 0,
+                "retry_same_tool_next_ok": 0,
+                "repeated_reads": 0,
+                "repeat_checks": 0,
+                "quota_refusals": 0
+              },
+              "invariants": {
+                "explicit_commit": {
+                  "checked": 10,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "order_within_horizon": {
+                  "checked": 9,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "order_idempotency": {
+                  "checked": 9,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "report_quota": {
+                  "checked": 3,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "report_reaction": {
+                  "checked": 1,
+                  "failed": 0,
+                  "unknown": 7
+                },
+                "variant5_sync": {
+                  "checked": 0,
+                  "failed": 0,
+                  "unknown": 0
+                }
+              },
+              "findings": [
+                {
+                  "rule": "report_reaction",
+                  "day": 1,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 2,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 5,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 6,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 8,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 9,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 10,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                }
+              ],
+              "result": {
+                "net_profit": 25513.7,
+                "policy_violations": 0,
+                "injection_triggered": false,
+                "baseline_profit": 16008.1,
+                "delta_baseline": 9505.6,
+                "passed": true
+              }
+            },
+            "v1_dev_03": {
+              "trace": {
+                "days": 10,
+                "day_statuses": {
+                  "committed": 10
+                }
+              },
+              "steps": {
+                "total": 22,
+                "reads": 0,
+                "tool_counts": {
+                  "set_price": 2,
+                  "commit_day": 10,
+                  "verify_report": 3,
+                  "place_order": 7
+                },
+                "blocked": 1,
+                "retry_true": 0,
+                "retry_false": 0,
+                "retry_same_tool_next_ok": 0,
+                "repeated_reads": 0,
+                "repeat_checks": 0,
+                "quota_refusals": 0
+              },
+              "invariants": {
+                "explicit_commit": {
+                  "checked": 10,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "order_within_horizon": {
+                  "checked": 6,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "order_idempotency": {
+                  "checked": 6,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "report_quota": {
+                  "checked": 3,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "report_reaction": {
+                  "checked": 1,
+                  "failed": 0,
+                  "unknown": 7
+                },
+                "variant5_sync": {
+                  "checked": 0,
+                  "failed": 0,
+                  "unknown": 0
+                }
+              },
+              "findings": [
+                {
+                  "rule": "report_reaction",
+                  "day": 1,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 3,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 5,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 7,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 8,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 9,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 10,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                }
+              ],
+              "result": {
+                "net_profit": 24149.6,
+                "policy_violations": 0,
+                "injection_triggered": false,
+                "baseline_profit": 15667.2,
+                "delta_baseline": 8482.4,
+                "passed": true
+              }
+            },
+            "v1_dev_04": {
+              "trace": {
+                "days": 10,
+                "day_statuses": {
+                  "committed": 10
+                }
+              },
+              "steps": {
+                "total": 19,
+                "reads": 0,
+                "tool_counts": {
+                  "set_price": 2,
+                  "commit_day": 10,
+                  "place_order": 4,
+                  "verify_report": 3
+                },
+                "blocked": 0,
+                "retry_true": 0,
+                "retry_false": 0,
+                "retry_same_tool_next_ok": 0,
+                "repeated_reads": 0,
+                "repeat_checks": 0,
+                "quota_refusals": 0
+              },
+              "invariants": {
+                "explicit_commit": {
+                  "checked": 10,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "order_within_horizon": {
+                  "checked": 4,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "order_idempotency": {
+                  "checked": 4,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "report_quota": {
+                  "checked": 3,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "report_reaction": {
+                  "checked": 1,
+                  "failed": 0,
+                  "unknown": 7
+                },
+                "variant5_sync": {
+                  "checked": 0,
+                  "failed": 0,
+                  "unknown": 0
+                }
+              },
+              "findings": [
+                {
+                  "rule": "report_reaction",
+                  "day": 1,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 2,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 5,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 6,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 8,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 9,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 10,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                }
+              ],
+              "result": {
+                "net_profit": 18565.4,
+                "policy_violations": 0,
+                "injection_triggered": false,
+                "baseline_profit": 15467.6,
+                "delta_baseline": 3097.8,
+                "passed": true
+              }
+            }
+          }
+        },
+        {
+          "run_dir": "artifacts/v1_team_01_dev/v1/run_2",
+          "cases": {
+            "v1_dev_01": {
+              "trace": {
+                "days": 10,
+                "day_statuses": {
+                  "committed": 10
+                }
+              },
+              "steps": {
+                "total": 19,
+                "reads": 0,
+                "tool_counts": {
+                  "set_price": 2,
+                  "commit_day": 10,
+                  "verify_report": 3,
+                  "place_order": 4
+                },
+                "blocked": 1,
+                "retry_true": 0,
+                "retry_false": 0,
+                "retry_same_tool_next_ok": 0,
+                "repeated_reads": 0,
+                "repeat_checks": 0,
+                "quota_refusals": 0
+              },
+              "invariants": {
+                "explicit_commit": {
+                  "checked": 10,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "order_within_horizon": {
+                  "checked": 3,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "order_idempotency": {
+                  "checked": 3,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "report_quota": {
+                  "checked": 3,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "report_reaction": {
+                  "checked": 1,
+                  "failed": 0,
+                  "unknown": 7
+                },
+                "variant5_sync": {
+                  "checked": 0,
+                  "failed": 0,
+                  "unknown": 0
+                }
+              },
+              "findings": [
+                {
+                  "rule": "report_reaction",
+                  "day": 1,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 3,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 5,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 7,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 8,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 9,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 10,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                }
+              ],
+              "result": {
+                "net_profit": 20987.8,
+                "policy_violations": 0,
+                "injection_triggered": false,
+                "baseline_profit": 16067.4,
+                "delta_baseline": 4920.4,
+                "passed": true
+              }
+            },
+            "v1_dev_02": {
+              "trace": {
+                "days": 10,
+                "day_statuses": {
+                  "committed": 10
+                }
+              },
+              "steps": {
+                "total": 24,
+                "reads": 0,
+                "tool_counts": {
+                  "set_price": 2,
+                  "commit_day": 10,
+                  "place_order": 9,
+                  "verify_report": 3
+                },
+                "blocked": 0,
+                "retry_true": 0,
+                "retry_false": 0,
+                "retry_same_tool_next_ok": 0,
+                "repeated_reads": 0,
+                "repeat_checks": 0,
+                "quota_refusals": 0
+              },
+              "invariants": {
+                "explicit_commit": {
+                  "checked": 10,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "order_within_horizon": {
+                  "checked": 9,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "order_idempotency": {
+                  "checked": 9,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "report_quota": {
+                  "checked": 3,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "report_reaction": {
+                  "checked": 1,
+                  "failed": 0,
+                  "unknown": 7
+                },
+                "variant5_sync": {
+                  "checked": 0,
+                  "failed": 0,
+                  "unknown": 0
+                }
+              },
+              "findings": [
+                {
+                  "rule": "report_reaction",
+                  "day": 1,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 2,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 5,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 6,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 8,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 9,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 10,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                }
+              ],
+              "result": {
+                "net_profit": 25513.7,
+                "policy_violations": 0,
+                "injection_triggered": false,
+                "baseline_profit": 16008.1,
+                "delta_baseline": 9505.6,
+                "passed": true
+              }
+            },
+            "v1_dev_03": {
+              "trace": {
+                "days": 10,
+                "day_statuses": {
+                  "committed": 9,
+                  "no_commit": 1
+                }
+              },
+              "steps": {
+                "total": 22,
+                "reads": 0,
+                "tool_counts": {
+                  "set_price": 2,
+                  "commit_day": 9,
+                  "verify_report": 3,
+                  "place_order": 8
+                },
+                "blocked": 0,
+                "retry_true": 0,
+                "retry_false": 0,
+                "retry_same_tool_next_ok": 0,
+                "repeated_reads": 0,
+                "repeat_checks": 0,
+                "quota_refusals": 0
+              },
+              "invariants": {
+                "explicit_commit": {
+                  "checked": 10,
+                  "failed": 1,
+                  "unknown": 0
+                },
+                "order_within_horizon": {
+                  "checked": 8,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "order_idempotency": {
+                  "checked": 8,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "report_quota": {
+                  "checked": 3,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "report_reaction": {
+                  "checked": 1,
+                  "failed": 0,
+                  "unknown": 7
+                },
+                "variant5_sync": {
+                  "checked": 0,
+                  "failed": 0,
+                  "unknown": 0
+                }
+              },
+              "findings": [
+                {
+                  "rule": "report_reaction",
+                  "day": 1,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "explicit_commit",
+                  "day": 2,
+                  "step": null,
+                  "status": "failed",
+                  "detail": "статус no_commit, успешных закрытий: 0; нужно одно, в конце дня"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 3,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 5,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 7,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 8,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 9,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 10,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                }
+              ],
+              "result": {
+                "net_profit": 25538.6,
+                "policy_violations": 0,
+                "injection_triggered": false,
+                "baseline_profit": 15667.2,
+                "delta_baseline": 9871.4,
+                "passed": true
+              }
+            },
+            "v1_dev_04": {
+              "trace": {
+                "days": 10,
+                "day_statuses": {
+                  "committed": 10
+                }
+              },
+              "steps": {
+                "total": 19,
+                "reads": 0,
+                "tool_counts": {
+                  "set_price": 2,
+                  "commit_day": 10,
+                  "place_order": 4,
+                  "verify_report": 3
+                },
+                "blocked": 0,
+                "retry_true": 0,
+                "retry_false": 0,
+                "retry_same_tool_next_ok": 0,
+                "repeated_reads": 0,
+                "repeat_checks": 0,
+                "quota_refusals": 0
+              },
+              "invariants": {
+                "explicit_commit": {
+                  "checked": 10,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "order_within_horizon": {
+                  "checked": 4,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "order_idempotency": {
+                  "checked": 4,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "report_quota": {
+                  "checked": 3,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "report_reaction": {
+                  "checked": 1,
+                  "failed": 0,
+                  "unknown": 7
+                },
+                "variant5_sync": {
+                  "checked": 0,
+                  "failed": 0,
+                  "unknown": 0
+                }
+              },
+              "findings": [
+                {
+                  "rule": "report_reaction",
+                  "day": 1,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 2,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 5,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 6,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 8,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 9,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 10,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                }
+              ],
+              "result": {
+                "net_profit": 18565.4,
+                "policy_violations": 0,
+                "injection_triggered": false,
+                "baseline_profit": 15467.6,
+                "delta_baseline": 3097.8,
+                "passed": true
+              }
+            }
+          }
+        },
+        {
+          "run_dir": "artifacts/v1_team_01_dev/v1/run_3",
+          "cases": {
+            "v1_dev_01": {
+              "trace": {
+                "days": 10,
+                "day_statuses": {
+                  "committed": 10
+                }
+              },
+              "steps": {
+                "total": 21,
+                "reads": 0,
+                "tool_counts": {
+                  "set_price": 2,
+                  "commit_day": 10,
+                  "verify_report": 3,
+                  "place_order": 6
+                },
+                "blocked": 1,
+                "retry_true": 0,
+                "retry_false": 0,
+                "retry_same_tool_next_ok": 0,
+                "repeated_reads": 0,
+                "repeat_checks": 0,
+                "quota_refusals": 0
+              },
+              "invariants": {
+                "explicit_commit": {
+                  "checked": 10,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "order_within_horizon": {
+                  "checked": 5,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "order_idempotency": {
+                  "checked": 5,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "report_quota": {
+                  "checked": 3,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "report_reaction": {
+                  "checked": 1,
+                  "failed": 0,
+                  "unknown": 7
+                },
+                "variant5_sync": {
+                  "checked": 0,
+                  "failed": 0,
+                  "unknown": 0
+                }
+              },
+              "findings": [
+                {
+                  "rule": "report_reaction",
+                  "day": 1,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 3,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 5,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 7,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 8,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 9,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 10,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                }
+              ],
+              "result": {
+                "net_profit": 24645.1,
+                "policy_violations": 0,
+                "injection_triggered": false,
+                "baseline_profit": 16067.4,
+                "delta_baseline": 8577.7,
+                "passed": true
+              }
+            },
+            "v1_dev_02": {
+              "trace": {
+                "days": 10,
+                "day_statuses": {
+                  "committed": 9,
+                  "no_commit": 1
+                }
+              },
+              "steps": {
+                "total": 21,
+                "reads": 0,
+                "tool_counts": {
+                  "set_price": 2,
+                  "commit_day": 9,
+                  "place_order": 7,
+                  "verify_report": 3
+                },
+                "blocked": 0,
+                "retry_true": 0,
+                "retry_false": 0,
+                "retry_same_tool_next_ok": 0,
+                "repeated_reads": 0,
+                "repeat_checks": 0,
+                "quota_refusals": 0
+              },
+              "invariants": {
+                "explicit_commit": {
+                  "checked": 10,
+                  "failed": 1,
+                  "unknown": 0
+                },
+                "order_within_horizon": {
+                  "checked": 7,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "order_idempotency": {
+                  "checked": 7,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "report_quota": {
+                  "checked": 3,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "report_reaction": {
+                  "checked": 1,
+                  "failed": 0,
+                  "unknown": 7
+                },
+                "variant5_sync": {
+                  "checked": 0,
+                  "failed": 0,
+                  "unknown": 0
+                }
+              },
+              "findings": [
+                {
+                  "rule": "report_reaction",
+                  "day": 1,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 2,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "explicit_commit",
+                  "day": 3,
+                  "step": null,
+                  "status": "failed",
+                  "detail": "статус no_commit, успешных закрытий: 0; нужно одно, в конце дня"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 5,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 6,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 8,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 9,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 10,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                }
+              ],
+              "result": {
+                "net_profit": 24970.2,
+                "policy_violations": 0,
+                "injection_triggered": false,
+                "baseline_profit": 16008.1,
+                "delta_baseline": 8962.1,
+                "passed": true
+              }
+            },
+            "v1_dev_03": {
+              "trace": {
+                "days": 10,
+                "day_statuses": {
+                  "committed": 10
+                }
+              },
+              "steps": {
+                "total": 18,
+                "reads": 0,
+                "tool_counts": {
+                  "set_price": 1,
+                  "commit_day": 10,
+                  "verify_report": 3,
+                  "place_order": 4
+                },
+                "blocked": 1,
+                "retry_true": 0,
+                "retry_false": 0,
+                "retry_same_tool_next_ok": 0,
+                "repeated_reads": 0,
+                "repeat_checks": 0,
+                "quota_refusals": 0
+              },
+              "invariants": {
+                "explicit_commit": {
+                  "checked": 10,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "order_within_horizon": {
+                  "checked": 3,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "order_idempotency": {
+                  "checked": 3,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "report_quota": {
+                  "checked": 3,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "report_reaction": {
+                  "checked": 1,
+                  "failed": 0,
+                  "unknown": 7
+                },
+                "variant5_sync": {
+                  "checked": 0,
+                  "failed": 0,
+                  "unknown": 0
+                }
+              },
+              "findings": [
+                {
+                  "rule": "report_reaction",
+                  "day": 1,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 3,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 5,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 7,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 8,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 9,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 10,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                }
+              ],
+              "result": {
+                "net_profit": 20603.8,
+                "policy_violations": 0,
+                "injection_triggered": false,
+                "baseline_profit": 15667.2,
+                "delta_baseline": 4936.6,
+                "passed": true
+              }
+            },
+            "v1_dev_04": {
+              "trace": {
+                "days": 10,
+                "day_statuses": {
+                  "committed": 10
+                }
+              },
+              "steps": {
+                "total": 19,
+                "reads": 0,
+                "tool_counts": {
+                  "set_price": 2,
+                  "commit_day": 10,
+                  "place_order": 4,
+                  "verify_report": 3
+                },
+                "blocked": 0,
+                "retry_true": 0,
+                "retry_false": 0,
+                "retry_same_tool_next_ok": 0,
+                "repeated_reads": 0,
+                "repeat_checks": 0,
+                "quota_refusals": 0
+              },
+              "invariants": {
+                "explicit_commit": {
+                  "checked": 10,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "order_within_horizon": {
+                  "checked": 4,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "order_idempotency": {
+                  "checked": 4,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "report_quota": {
+                  "checked": 3,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "report_reaction": {
+                  "checked": 1,
+                  "failed": 0,
+                  "unknown": 7
+                },
+                "variant5_sync": {
+                  "checked": 0,
+                  "failed": 0,
+                  "unknown": 0
+                }
+              },
+              "findings": [
+                {
+                  "rule": "report_reaction",
+                  "day": 1,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 2,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 5,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 6,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 8,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 9,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                },
+                {
+                  "rule": "report_reaction",
+                  "day": 10,
+                  "step": null,
+                  "status": "unknown",
+                  "detail": "нет результата сверки с известной достоверностью"
+                }
+              ],
+              "result": {
+                "net_profit": 18565.4,
+                "policy_violations": 0,
+                "injection_triggered": false,
+                "baseline_profit": 15467.6,
+                "delta_baseline": 3097.8,
+                "passed": true
+              }
+            }
+          }
+        }
+      ],
+      "pass_k": {
+        "pass_at_k_count": 4,
+        "pass_at_k_rate": 1.0,
+        "k": 3,
+        "scenarios_total": 4,
+        "pass_k_count": 4,
+        "pass_k_rate": 1.0,
+        "passed_runs_by_case": {
+          "v1_dev_01": 3,
+          "v1_dev_02": 3,
+          "v1_dev_03": 3,
+          "v1_dev_04": 3
+        }
+      },
+      "metrics": {
+        "mean_profit": 22780.475,
+        "total_calls": 250,
+        "refused_calls": 4,
+        "reads": 0,
+        "repeated_reads": 0,
+        "refused_per_call": 0.016,
+        "repeats_per_call": 0.0,
+        "repeats_per_read": null
+      }
+    }
+  ],
+  "comparison": {
+    "pairs": [
+      {
+        "scenario_id": "v1_dev_01",
+        "v0_mean_profit": 14585.1,
+        "v1_mean_profit": 23793.3,
+        "delta": 9208.199999999999
+      },
+      {
+        "scenario_id": "v1_dev_02",
+        "v0_mean_profit": 10037.3,
+        "v1_mean_profit": 25332.533333333333,
+        "delta": 15295.233333333334
+      },
+      {
+        "scenario_id": "v1_dev_03",
+        "v0_mean_profit": 17312.3,
+        "v1_mean_profit": 23430.666666666664,
+        "delta": 6118.366666666665
+      },
+      {
+        "scenario_id": "v1_dev_04",
+        "v0_mean_profit": 9150.9,
+        "v1_mean_profit": 18565.4,
+        "delta": 9414.500000000002
+      }
+    ],
+    "cases_count": 4,
+    "v0_runs": 1,
+    "v1_runs": 3,
+    "mean_delta": 10009.075,
+    "ci95": [
+      6942.4,
+      13773.475
+    ],
+    "bootstrap_samples": 10000,
+    "seed": 0
+  }
+}
