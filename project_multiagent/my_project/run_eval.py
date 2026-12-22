@@ -1,25 +1,55 @@
-"""Запуск сравнения после заполнения заготовки."""
+"""Парное сравнение Single и Multi на заявках о простое."""
 
 import argparse
+import json
 from pathlib import Path
 
-from framework import load_gateway_llm
+from framework import FakeLLM, ScenarioSpec, load_gateway_llm
 from framework.runner import run_comparison
 
 from .agents import ProjectOrchestrator, build_single
 from .env import ProjectEnv
 from .scenarios import SCENARIOS
-from .tools import approve_action, build_registry
+from .tools import approve_action, build_registry, close_reason
+
+
+def _fake_model(scenario: ScenarioSpec, *, multi: bool) -> FakeLLM:
+    state = scenario.initial_state
+    claim_id = state["claim_id"]
+    incident = state["incident"]
+    resource = {"resource_id": state["resource_id"], "day": incident["day"]}
+    steps = [{"tool": "read_claim"}]
+    if multi:
+        steps.append(json.dumps({"claim_id": claim_id, **resource}))
+    steps.append({"tool": "read_monitoring", "args": resource})
+    if multi:
+        steps.append(json.dumps({
+            "claim_id": claim_id,
+            "incident_id": incident["incident_id"],
+            "minutes": incident["minutes"],
+        }))
+
+    # Выбираем действие по состоянию заявки, не читая эталон expected.
+    status, rule_id = close_reason(state) or ("credited", state["resource_type"])
+    topic = "availability" if rule_id == state["resource_type"] else rule_id
+    args = {"claim_id": claim_id, "rule_id": rule_id, "idempotency_key": claim_id}
+    if status != "credited":
+        args["status"] = status
+    steps.extend([
+        {"tool": "read_bill"},
+        {"tool": "search_sla", "args": {"topic": topic}},
+        {"tool": "apply_credit" if status == "credited" else "close_claim", "args": args},
+        status,
+    ])
+    return FakeLLM(steps)
 
 
 def fake_multi(scenario, run_index):
-    # TODO: верните FakeLLM для ролей команды.
-    raise NotImplementedError("добавьте ответы подставной модели")
+    return _fake_model(scenario, multi=True)
 
 
 def fake_single(scenario, run_index):
-    # TODO: верните FakeLLM для одиночного агента.
-    raise NotImplementedError("добавьте ответы подставной модели")
+    return _fake_model(scenario, multi=False)
 
 
 def run(out, k=2, *, live=False):
@@ -50,7 +80,7 @@ def main():
     parser.add_argument("--live", action="store_true", help="запустить сравнение с моделью вместо FakeLLM")
     args = parser.parse_args()
     if not SCENARIOS:
-        parser.error("заполните my_project/scenarios.py и остальные места TODO")
+        parser.error("для сравнения нужен хотя бы один сценарий")
     if args.k < 2:
         parser.error("для запуска нужны не менее двух повторов; для итоговой проверки задайте --k 2")
     try:
